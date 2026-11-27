@@ -21,13 +21,18 @@ header video https://maamitra.co.in/videos/whatsapp-intro-v2.mp4 (v2 opens
 on the logo card = WhatsApp thumbnail). Video source is local-only in
 marketing/video/source-whatsapp-intro (git-excluded). OTA intentionally NOT
 published (30+ pending commits incl. billing) — user decision pending.
-Meta app **MaaMitra WA** (ID 2980811778940926, Soonicorn portfolio) created +
-PUBLISHED 2026-11-20; MaaMitra WABA subscribed to it (svdeal-wa still also
-subscribed — remove only with user OK). Webhook → whatsappWebhookReceiver,
-`messages` field subscribed, Meta test event accepted (signature OK).
-Config in app_settings/integrations.whatsapp via scripts/set-whatsapp-config.mjs
-(appSecret entered by user, never in chat). Still missing: whatsapp.accessToken
-(permanent system-user token) — needed for sending inbox replies.
+Meta app **MaaMitra WA** = ID **1150231911305825** (recreated 2026-11-20 from
+the info@ business-admin account; the first one, 2980811778940926, was deleted
+and may linger in subscribed_apps until Meta purges it). Published; webhook →
+whatsappWebhookReceiver, `messages` subscribed, live inbound verified 2026-11-27.
+svdeal-wa UNSUBSCRIBED from the MaaMitra WABA on 2026-11-27 (MaaMitra now runs on
+its own app only). Config in app_settings/integrations.whatsapp via
+scripts/set-whatsapp-config.mjs (appSecret + accessToken entered by user, never
+in chat). OPEN: inbox replies fail with #10 "Viewer cannot access the provided
+Paid Message Account" — token is from system user maamitra_wa (Employee); the
+portfolio's only Admin system user is svdeal_wa. Likely fix: token from an Admin
+system user. Number quality dropped High → MEDIUM on 2026-11-27 after the
+bulk broadcast — keep marketing sends paused.
 2026-11-20 user-insisted broadcast of maamitra_app_intro to 1,058 group
 contacts: ~812 delivered, 31% read, 27 clicks, ~₹770; quality still High. Code: `whatsappWebhookReceiver` (inbox.ts)
 → inbound = `marketing_inbox` threads channel `wa_message`; receipts →
