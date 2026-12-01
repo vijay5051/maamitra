@@ -28,10 +28,17 @@ whatsappWebhookReceiver, `messages` subscribed, live inbound verified 2026-11-27
 svdeal-wa UNSUBSCRIBED from the MaaMitra WABA on 2026-11-27 (MaaMitra now runs on
 its own app only). Config in app_settings/integrations.whatsapp via
 scripts/set-whatsapp-config.mjs (appSecret + accessToken entered by user, never
-in chat). OPEN: inbox replies fail with #10 "Viewer cannot access the provided
-Paid Message Account" — token is from system user maamitra_wa (Employee); the
-portfolio's only Admin system user is svdeal_wa. Likely fix: token from an Admin
-system user. Number quality dropped High → MEDIUM on 2026-11-27 after the
+in chat). Inbox replies failed with #10 "Viewer cannot access the provided
+Paid Message Account": the saved maamitra_wa token (issued 20 Nov) couldn't
+even read the WABA. Every system-user token Divya generates now needs a second
+admin (only info@) to approve, so on 2026-12-01 the reply token was replaced by
+a ~60-day user token via `set-whatsapp-config.mjs --exchange-token` (temporary
+token from the app's WhatsApp → API Setup, exchanged with the app secret).
+It EXPIRES ~2027-01-30 — re-run before then, or get info@ to approve a
+permanent system-user token (pending requests in Settings → Requests). Reply
+test pending (needs the user to message the number first). Meta also shows
+"Payment method missing or ineligible for 1 of your accounts" on API Setup —
+check if replies still fail. Number quality dropped High → MEDIUM on 2026-11-27 after the
 bulk broadcast — keep marketing sends paused.
 2026-11-20 user-insisted broadcast of maamitra_app_intro to 1,058 group
 contacts: ~812 delivered, 31% read, 27 clicks, ~₹770; quality still High. Code: `whatsappWebhookReceiver` (inbox.ts)
