@@ -35,10 +35,10 @@ admin (only info@) to approve, so on 2026-12-01 the reply token was replaced by
 a ~60-day user token via `set-whatsapp-config.mjs --exchange-token` (temporary
 token from the app's WhatsApp → API Setup, exchanged with the app secret).
 It EXPIRES ~2027-01-30 — re-run before then, or get info@ to approve a
-permanent system-user token (pending requests in Settings → Requests). Reply
-test pending (needs the user to message the number first). Meta also shows
-"Payment method missing or ineligible for 1 of your accounts" on API Setup —
-check if replies still fail. Number quality dropped High → MEDIUM on 2026-11-27 after the
+permanent system-user token (pending requests in Settings → Requests). Inbox
+reply VERIFIED 2026-12-01: sent + delivered to the user's phone. (API Setup
+also shows "Payment method missing or ineligible for 1 of your accounts" —
+didn't block replies.) Number quality dropped High → MEDIUM on 2026-11-27 after the
 bulk broadcast — keep marketing sends paused.
 2026-11-20 user-insisted broadcast of maamitra_app_intro to 1,058 group
 contacts: ~812 delivered, 31% read, 27 clicks, ~₹770; quality still High. Code: `whatsappWebhookReceiver` (inbox.ts)
