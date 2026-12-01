@@ -393,7 +393,14 @@ auth entry rewrite (Layout C), Apple SIWA, onboarding form rewrite (Layout B wit
 
 ## In-flight side processes
 
-None — Plan A is fully committed and ready for ship-chain.
+**AI chat outage fixed 2026-12-01 (Claude).** `claude-sonnet-4-5-20250929` was
+retired by Anthropic on 2026-11-30, so every chat reply failed (app showed
+"I'm having a little trouble right now"). Worker now uses `claude-sonnet-5-5`
+(9a2ff60) and was DEPLOYED with `npx wrangler@4 deploy` from
+`cloudflare-worker/` (version 33e62895; wrangler logged in on this Mac as the
+rocking-vsr Cloudflare account). Verified: text and photo questions return 200.
+This deploy also shipped the repo's current prompt builder, which had been
+waiting on a worker deploy. Do not redeploy unless the worker changes.
 
 ---
 
