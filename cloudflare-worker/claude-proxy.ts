@@ -31,9 +31,15 @@ import { buildSystemPrompt, detectBypassAttempt, sanitizeForPrompt, sanitizeStri
 
 const ANTHROPIC_API = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VER = '2023-06-01';
-const MODEL         = 'claude-sonnet-4-5-20250929';
+// claude-sonnet-4-5-20250929 was retired on 2026-11-30 (every chat failed
+// with a 404 until this changed). Sonnet 5.5 rejects `temperature` and
+// `thinking: disabled`; `between_tools` keeps replies thinking-free like the
+// old model, and effort sets how thorough the answer is.
+const MODEL         = 'claude-sonnet-5-5';
 const MAX_TOKENS    = 2048;
-const TEMPERATURE   = 0.6;
+const EFFORT        = 'medium';
+// On a safety decline the API re-runs the request on a fallback model.
+const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
 // Size caps. Cloudflare Workers default to 100MB body; we tighten by
 // ~400x because real chat payloads max out around 50KB and anything
@@ -212,17 +218,26 @@ export default {
         'Content-Type':      'application/json',
         'x-api-key':         env.ANTHROPIC_API_KEY,
         'anthropic-version': ANTHROPIC_VER,
+        'anthropic-beta':    FALLBACK_BETA,
       },
       body: JSON.stringify({
         model: MODEL,
         max_tokens: MAX_TOKENS,
-        temperature: TEMPERATURE,
+        thinking: { type: 'between_tools' },
+        output_config: { effort: EFFORT },
+        fallbacks: 'default',
         system: systemPrompt,
         messages: req.messages,
       }),
     });
 
-    const data = await anthropicRes.json();
+    const data: any = await anthropicRes.json();
+    // Clients read content[0] as the reply text, so keep only text blocks
+    // (drops any thinking/fallback marker blocks the API may add).
+    if (anthropicRes.ok && Array.isArray(data?.content)) {
+      data.content = data.content.filter((b: any) => b?.type === 'text');
+    }
+    if (!anthropicRes.ok) console.error('Anthropic error', anthropicRes.status, JSON.stringify(data).slice(0, 500));
     return corsResponse(data, anthropicRes.status, origin);
   },
 };

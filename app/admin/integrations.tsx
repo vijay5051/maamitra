@@ -150,7 +150,7 @@ const INTEGRATIONS: IntegrationDef[] = [
     category: 'ai',
     tagline: 'The AI companion that powers every user chat conversation.',
     description:
-      'Every "Chat" session in the app is handled by Claude (claude-sonnet model). The API key never touches the client — it lives in a Cloudflare Worker that acts as a secure proxy. The Worker URL is what the app calls; the Worker forwards requests to Anthropic with the key attached server-side.',
+      'Every "Chat" session in the app is handled by Claude (Claude Sonnet 5.5). The API key never touches the client — it lives in a Cloudflare Worker that acts as a secure proxy. The Worker URL is what the app calls; the Worker forwards requests to Anthropic with the key attached server-side.',
     healthKey: 'anthropicWorker',
     fields: [
       { path: ['anthropic', 'workerUrl'], label: 'Cloudflare Worker URL', hint: 'e.g. https://claude-proxy.your-domain.workers.dev', sensitive: false, placeholder: 'https://...' },
