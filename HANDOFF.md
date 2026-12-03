@@ -402,6 +402,12 @@ rocking-vsr Cloudflare account). Verified: text and photo questions return 200.
 This deploy also shipped the repo's current prompt builder, which had been
 waiting on a worker deploy. Do not redeploy unless the worker changes.
 
+**OTA 2026-12-03 (Claude):** production channel, runtime 1.0.6, group
+f35fe222-4215-4d19-8f7d-cfe69178d0ae, commit d9897e4, published via
+`npm run update`; `ota/production-latest` tag now at d9897e4 (nothing pending).
+Note: d9897e4 and earlier commits had already been published on 2026-12-01
+without the tag being moved, so this publish mainly fixed the tag.
+
 ---
 
 ## Previous last action (2026-05-19) — Security + health hardening
