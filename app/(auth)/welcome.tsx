@@ -27,6 +27,7 @@ import { isAdminEmail } from '../../lib/admin';
 import { logAuthEvent } from '../../lib/authObservability';
 import { savePhoneVerification } from '../../lib/savePhoneVerification';
 import { auth as firebaseAuth } from '../../services/firebase';
+import { isIOSWeb, playStoreUrl } from '../../lib/playStore';
 
 const LOGO = require('../../assets/logo.png');
 
@@ -50,6 +51,10 @@ const STEPS: { n: string; title: string; text: string }[] = [
 // engines. Installed mobile app users already *have* the app, so we keep the
 // original compact welcome there: hero + SmartInputCard, no extra marketing scroll.
 const IS_WEB = Platform.OS === 'web';
+
+// Ad and search visitors land on this page in a browser. Give them a direct
+// way to the Android app (hidden on iPhone/iPad, where Play can't install).
+const showPlayButton = IS_WEB && !isIOSWeb();
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -171,6 +176,24 @@ export default function WelcomeScreen() {
               2 a.m. questions, remembers your little one, and keeps their vaccines,
               growth and meals on track.
             </Text>
+          )}
+          {showPlayButton && (
+            <>
+              <TouchableOpacity
+                style={styles.playBtn}
+                onPress={() => Linking.openURL(playStoreUrl('landing'))}
+                activeOpacity={0.85}
+                accessibilityRole="link"
+                accessibilityLabel="Get MaaMitra on Google Play"
+              >
+                <Ionicons name="logo-google-playstore" size={20} color="#fff" />
+                <View>
+                  <Text style={styles.playBtnKicker}>GET IT ON</Text>
+                  <Text style={styles.playBtnText}>Google Play</Text>
+                </View>
+              </TouchableOpacity>
+              <Text style={styles.playBtnHint}>Free Android app · or sign in below to use it on the web</Text>
+            </>
           )}
         </View>
 
@@ -359,6 +382,20 @@ const styles = StyleSheet.create({
   subTagline: {
     fontFamily: Fonts.sansRegular, fontSize: 14, color: '#6b7280',
     textAlign: 'center', maxWidth: 340, lineHeight: 21,
+  },
+
+  playBtn: {
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+    backgroundColor: Colors.textDark, borderRadius: 12,
+    paddingVertical: 9, paddingHorizontal: 18, marginTop: 16,
+  },
+  playBtnKicker: {
+    fontFamily: Fonts.sansMedium, fontSize: 9, color: '#fff', letterSpacing: 0.8, opacity: 0.85,
+  },
+  playBtnText: { fontFamily: Fonts.sansBold, fontSize: 16, color: '#fff', lineHeight: 19 },
+  playBtnHint: {
+    fontFamily: Fonts.sansRegular, fontSize: 12, color: '#6b7280',
+    textAlign: 'center', marginTop: 8,
   },
 
   sectionHeader: { marginTop: 18, marginBottom: 10 },

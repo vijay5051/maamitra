@@ -393,6 +393,15 @@ auth entry rewrite (Layout C), Apple SIWA, onboarding form rewrite (Layout B wit
 
 ## In-flight side processes
 
+**Web landing "Get it on Google Play" button 2026-12-11 (Claude).** Meta ad
+"Milestone reel - Play Store - Dec" (9–11 Dec) sent 127 visitors to
+maamitra.co.in, which had no Play link. Added the button to the web hero in
+`app/(auth)/welcome.tsx` (web only, hidden on iPhone/iPad) using
+`lib/playStore.ts`: the install referrer carries utm_source from the landing
+URL (`?utm_source=` → that value, `?fbclid=` → `meta_ad`, FB/IG referrer →
+`meta`, else `website`), captured at bundle load because `/` → `/welcome`
+drops the query. Being shipped via commit → expo export → firebase deploy → OTA.
+
 **AI chat outage fixed 2026-12-01 (Claude).** `claude-sonnet-4-5-20250929` was
 retired by Anthropic on 2026-11-30, so every chat reply failed (app showed
 "I'm having a little trouble right now"). Worker now uses `claude-sonnet-5-5`
