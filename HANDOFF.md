@@ -400,7 +400,10 @@ maamitra.co.in, which had no Play link. Added the button to the web hero in
 `lib/playStore.ts`: the install referrer carries utm_source from the landing
 URL (`?utm_source=` → that value, `?fbclid=` → `meta_ad`, FB/IG referrer →
 `meta`, else `website`), captured at bundle load because `/` → `/welcome`
-drops the query. Being shipped via commit → expo export → firebase deploy → OTA.
+drops the query. SHIPPED: commit 36e9381, `npm run build:web` + `firebase deploy
+--only hosting`, OTA group fd9a31ba-6a02-43f6-ba69-145f354ac5e8 (runtime 1.0.6;
+`ota/production-latest` → 36e9381, nothing pending). Verified live on
+maamitra.co.in/?fbclid=… → button opens Play with utm_source=meta_ad.
 
 **AI chat outage fixed 2026-12-01 (Claude).** `claude-sonnet-4-5-20250929` was
 retired by Anthropic on 2026-11-30, so every chat reply failed (app showed
