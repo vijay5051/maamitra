@@ -53,7 +53,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.syncPublishedArticleToMarketingDraft = exports.sendArticleToMarketingDraft = exports.retryArticleImage = exports.processPendingArticleImage = exports.generateArticleNow = exports.updateIntegrationConfig = exports.checkIntegrationHealth = exports.getTemplateImage = exports.probeMarketingHealthNow = exports.probeMarketingHealth = exports.composeStudioLogo = exports.uploadStudioImage = exports.editStudioImage = exports.generateTemplatePrefill = exports.createStudioDraft = exports.generateStudioVariants = exports.boostMarketingDraft = exports.renderUgcAsDraft = exports.generateWeeklyInsightDigest = exports.pollMarketingAccountInsights = exports.pollMarketingInsights = exports.publishMarketingDraftNow = exports.scheduledMarketingPublisher = exports.metaInboxReplyPublisher = exports.classifyInboxThread = exports.generateInboxReplies = exports.whatsappWebhookReceiver = exports.metaWebhookReceiver = exports.generateAheadDrafts = exports.dailyMarketingDraftCron = exports.unscheduleMarketingDraft = exports.scheduleMarketingDraft = exports.regenerateMarketingDraft = exports.generateMarketingDraft = exports.scoreMarketingDraft = exports.renderMarketingTemplate = exports.repairCommunityCounters = exports.onUserCreated = exports.onFollowDelete = exports.onFollowCreate = exports.onPostDelete = exports.onCommentDelete = exports.onCommentCreate = exports.synthesizeSpeech = exports.adminFactoryReset = exports.factoryReset = exports.processScheduledPushes = exports.adminCreateUser = exports.adminDeleteUser = exports.dispatchPush = void 0;
-exports.contentDigestCron = exports.growthReminderCron = exports.playBillingNotifications = exports.verifyPlayPurchase = exports.verifyRazorpaySubscription = exports.razorpayWebhook = exports.cancelRazorpaySubscription = exports.createRazorpaySubscription = exports.vaccineReminderCron = exports.expireStaleLibrary = exports.dailyLibraryAiCron = exports.archiveLibraryItem = exports.generateProductsNow = exports.generateBooksNow = exports.syncArticleSocialDraft = void 0;
+exports.welcomeOfferOnOnboarding = exports.contentDigestCron = exports.growthReminderCron = exports.playBillingNotifications = exports.verifyPlayPurchase = exports.verifyRazorpaySubscription = exports.razorpayWebhook = exports.cancelRazorpaySubscription = exports.createRazorpaySubscription = exports.vaccineReminderCron = exports.expireStaleLibrary = exports.dailyLibraryAiCron = exports.archiveLibraryItem = exports.generateProductsNow = exports.generateBooksNow = exports.syncArticleSocialDraft = void 0;
 const functions = __importStar(require("firebase-functions/v1"));
 const admin = __importStar(require("firebase-admin"));
 const crypto = __importStar(require("crypto"));
@@ -344,6 +344,8 @@ function personalPrefKey(type) {
         case 'growth_reminder':
         case 'birthday':
             return 'reminders';
+        case 'offer':
+            return 'announcements';
         default:
             // Missing type (older client) — don't gate. Better to deliver than
             // silently drop during rollout.
@@ -567,11 +569,25 @@ exports.processScheduledPushes = functions.pubsub
                         title: data.title,
                         body: data.body,
                         data: data.data ?? {},
-                        notifType: 'message',
+                        notifType: data.notifType ?? 'message',
                         status: 'pending',
                         createdAt: admin.firestore.FieldValue.serverTimestamp(),
                         scheduledFromId: doc.id,
                     });
+                    // System messages (e.g. the welcome offer) also land in the
+                    // in-app notification list, so users with push off still see it.
+                    if (data.inApp === true) {
+                        await db.collection('notifications').doc(targetUid).collection('items').add({
+                            type: data.notifType ?? 'offer',
+                            fromUid: 'maamitra',
+                            fromName: 'MaaMitra',
+                            title: data.title,
+                            body: data.body,
+                            url: data.data?.url ?? '/pricing',
+                            read: false,
+                            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+                        });
+                    }
                 }
                 await doc.ref.update({
                     status: 'sent',
@@ -1362,3 +1378,5 @@ const growthReminderCron_1 = require("./notifications/growthReminderCron");
 const contentDigestCron_1 = require("./notifications/contentDigestCron");
 exports.growthReminderCron = (0, growthReminderCron_1.buildGrowthReminderCron)();
 exports.contentDigestCron = (0, contentDigestCron_1.buildContentDigestCron)();
+const welcomeOffer_1 = require("./notifications/welcomeOffer");
+exports.welcomeOfferOnOnboarding = (0, welcomeOffer_1.buildWelcomeOfferOnOnboarding)();
