@@ -393,6 +393,17 @@ auth entry rewrite (Layout C), Apple SIWA, onboarding form rewrite (Layout B wit
 
 ## In-flight side processes
 
+**Welcome offer after onboarding 2026-12-14 (Claude).** New function
+`welcomeOfferOnOnboarding` (functions/src/notifications/welcomeOffer.ts): when
+users/{uid}.onboardingComplete flips to true on an account created in the last
+14 days, with plans on sale, no paid plan and no early-member period, it sets
+users/{uid}.welcomeOfferAt and adds a scheduled_pushes entry (+1 h, source
+'welcome-offer', notifType 'offer', data.url '/pricing', inApp true).
+processScheduledPushes now passes notifType through and, for inApp entries,
+also writes notifications/{uid}/items (type 'offer', title/body/url).
+dispatchPush maps 'offer' to the 'announcements' pref. App: NotifType 'offer'
+renders title+body with the logo and opens the url (NotificationsSheet).
+
 **Web landing "Get it on Google Play" button 2026-12-11 (Claude).** Meta ad
 "Milestone reel - Play Store - Dec" (9–11 Dec) sent 127 visitors to
 maamitra.co.in, which had no Play link. Added the button to the web hero in

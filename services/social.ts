@@ -103,7 +103,9 @@ export interface FollowRequest {
   createdAt: Date;
 }
 
-export type NotifType = 'reaction' | 'comment' | 'follow_request' | 'follow_accepted' | 'message' | 'moderation';
+// 'offer' is a system message from MaaMitra (e.g. the welcome plan offer sent
+// by the welcomeOfferOnOnboarding function); it carries title/body/url.
+export type NotifType = 'reaction' | 'comment' | 'follow_request' | 'follow_accepted' | 'message' | 'moderation' | 'offer';
 
 export interface AppNotification {
   id: string;
@@ -122,6 +124,10 @@ export interface AppNotification {
   requestStatus?: 'pending' | 'accepted' | 'declined';
   text?: string;
   commentId?: string;
+  /** System messages ('offer'): headline, message and the screen to open. */
+  title?: string;
+  body?: string;
+  url?: string;
   read: boolean;
   createdAt: Date;
 }
@@ -1411,6 +1417,9 @@ export async function getNotifications(uid: string, limitN = 40): Promise<AppNot
         requestStatus: data.requestStatus,
         text: data.text,
         commentId: data.commentId,
+        title: data.title,
+        body: data.body,
+        url: data.url,
         read: data.read ?? false,
         createdAt: firestoreDate(data.createdAt),
       } as AppNotification;
@@ -1755,6 +1764,9 @@ export function subscribeNotifications(
           emoji: data.emoji,
           requestId: data.requestId,
           requestStatus: data.requestStatus,
+          title: data.title,
+          body: data.body,
+          url: data.url,
           createdAt: firestoreDate(data.createdAt),
           read: data.read === true,
         } as AppNotification;

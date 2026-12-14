@@ -98,7 +98,8 @@ interface PushJob {
     | 'message'
     | 'vaccine_reminder'
     | 'growth_reminder'
-    | 'birthday';
+    | 'birthday'
+    | 'offer';
 }
 
 interface ResolvedRecipient {
@@ -456,6 +457,8 @@ function personalPrefKey(
     case 'growth_reminder':
     case 'birthday':
       return 'reminders';
+    case 'offer':
+      return 'announcements';
     default:
       // Missing type (older client) — don't gate. Better to deliver than
       // silently drop during rollout.
@@ -731,11 +734,25 @@ export const processScheduledPushes = functions.pubsub
               title: data.title,
               body: data.body,
               data: data.data ?? {},
-              notifType: 'message',
+              notifType: data.notifType ?? 'message',
               status: 'pending',
               createdAt: admin.firestore.FieldValue.serverTimestamp(),
               scheduledFromId: doc.id,
             });
+            // System messages (e.g. the welcome offer) also land in the
+            // in-app notification list, so users with push off still see it.
+            if (data.inApp === true) {
+              await db.collection('notifications').doc(targetUid).collection('items').add({
+                type: data.notifType ?? 'offer',
+                fromUid: 'maamitra',
+                fromName: 'MaaMitra',
+                title: data.title,
+                body: data.body,
+                url: data.data?.url ?? '/pricing',
+                read: false,
+                createdAt: admin.firestore.FieldValue.serverTimestamp(),
+              });
+            }
           }
           await doc.ref.update({
             status: 'sent',
@@ -1620,3 +1637,6 @@ import { buildGrowthReminderCron } from './notifications/growthReminderCron';
 import { buildContentDigestCron } from './notifications/contentDigestCron';
 export const growthReminderCron = buildGrowthReminderCron();
 export const contentDigestCron = buildContentDigestCron();
+
+import { buildWelcomeOfferOnOnboarding } from './notifications/welcomeOffer';
+export const welcomeOfferOnOnboarding = buildWelcomeOfferOnOnboarding();

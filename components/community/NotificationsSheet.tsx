@@ -18,6 +18,8 @@ import { useSocialStore } from '../../store/useSocialStore';
 import { type AppNotification, getPublicProfiles } from '../../services/social';
 import { Colors } from '../../constants/theme';
 
+const MAAMITRA_LOGO = require('../../assets/logo.png');
+
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -65,6 +67,8 @@ function notifText(notif: AppNotification): string {
       // community guideline. Surface it directly so the author knows
       // exactly why their post was hidden.
       return `🛡️ Your post was hidden by moderation: ${truncate(notif.postText, 140)}`;
+    case 'offer':
+      return [notif.title, notif.body].filter(Boolean).join('\n');
     default:
       return `${name} interacted with you`;
   }
@@ -98,7 +102,9 @@ function NotifRow({ notif, handled, freshName, freshPhotoUrl, onAccept, onDeclin
       activeOpacity={0.75}
     >
       {/* Avatar */}
-      {displayPhoto ? (
+      {notif.type === 'offer' ? (
+        <Image source={MAAMITRA_LOGO} style={styles.notifAvatar} resizeMode="contain" />
+      ) : displayPhoto ? (
         <Image source={{ uri: displayPhoto }} style={styles.notifAvatar} />
       ) : (
         <GradientAvatar name={displayName} size={44} />
@@ -312,6 +318,12 @@ export default function NotificationsSheet({ visible, onClose, onViewProfile }: 
                   // timer, which meant new notifications arriving after open
                   // weren't marked and the unread dot flickered).
                   if (!item.read) markRead(item.id);
+                  // System messages from MaaMitra open the screen they point to.
+                  if (item.type === 'offer') {
+                    onClose();
+                    router.push((item.url || '/pricing') as any);
+                    return;
+                  }
                   if (!item.fromUid || item.fromUid.trim().length === 0) return;
 
                   // Route by notification type:
