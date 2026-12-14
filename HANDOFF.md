@@ -403,6 +403,14 @@ processScheduledPushes now passes notifType through and, for inApp entries,
 also writes notifications/{uid}/items (type 'offer', title/body/url).
 dispatchPush maps 'offer' to the 'announcements' pref. App: NotifType 'offer'
 renders title+body with the logo and opens the url (NotificationsSheet).
+SHIPPED 2026-12-14: functions deployed (welcomeOfferOnOnboarding created;
+processScheduledPushes + dispatchPush updated), hosting deployed, OTA group
+111a307a-780a-4182-b4d0-6564b718369a (ota/production-latest → 1425c23).
+Also fixed: processScheduledPushes had failed every run since it shipped
+(missing scheduled_pushes (status, scheduledFor) index → FAILED_PRECONDITION),
+so admin-scheduled pushes never fired. Index added (57332b8) and deployed.
+Verified with a test entry for testuser@maamitra.app: schedule → sent,
+in-app 'offer' item written, push skipped (test account has no phone token).
 
 **Web landing "Get it on Google Play" button 2026-12-11 (Claude).** Meta ad
 "Milestone reel - Play Store - Dec" (9–11 Dec) sent 127 visitors to
