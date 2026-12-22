@@ -108,9 +108,8 @@ buys Plus, verify entitlements source 'play'. User has no Android phone —
 needs a tester's device.
 
 **Razorpay test purchase verified (2026-10-26, Claude).** Test keys work;
-testuser@maamitra.app bought Family monthly (sub_TsWG3qhrOwURNa) with test
-card 4718 6091 0820 4366 → entitlement family/active until 26 Nov 2026.
-Activation now goes through `verifyRazorpaySubscription` (website sends the
+[test account] bought Family monthly with a test card -> entitlement family/active until 26 Nov 2026.
+]Activation now goes through `verifyRazorpaySubscription` (website sends the
 signed checkout result), not only the webhook. The webhook had NOT applied
 either test payment — likely secret mismatch; its last result now shows in
 the Razorpay admin card (`billing_meta/webhook_status`). Fix before live, or
@@ -409,7 +408,7 @@ processScheduledPushes + dispatchPush updated), hosting deployed, OTA group
 Also fixed: processScheduledPushes had failed every run since it shipped
 (missing scheduled_pushes (status, scheduledFor) index → FAILED_PRECONDITION),
 so admin-scheduled pushes never fired. Index added (57332b8) and deployed.
-Verified with a test entry for testuser@maamitra.app: schedule → sent,
+Verified with a test entry for [test account]: schedule → sent,
 in-app 'offer' item written, push skipped (test account has no phone token).
 
 **Web landing "Get it on Google Play" button 2026-12-11 (Claude).** Meta ad

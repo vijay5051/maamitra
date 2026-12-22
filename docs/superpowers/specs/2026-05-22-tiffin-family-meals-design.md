@@ -263,8 +263,8 @@ Cleared foods (3-day rule completed, no recent reaction) are not flagged — `en
 
 ### 10.4 Manual QA path
 Documented in spec for the implementer:
-1. Phone-login as `+91 9999999999` (OTP `123456`).
-2. Switch to a kid >12 mo (use test account `testuser@maamitra.app` if no toddler kid exists — seed via Family tab).
+1. Phone-log in using rotated, authorized test credentials from a private store.
+2. Switch to a kid >12 mo (use test account `[test account]` if no toddler kid exists — seed via Family tab).
 3. Open Health → Foods. Verify Tiffin screen renders.
 4. Tap Today's "Swap" → verify a different recipe appears.
 5. Tap a Week cell → plan a recipe → verify Today's card swaps to the planned recipe.

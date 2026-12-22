@@ -754,7 +754,7 @@ Expected: zero new errors.
 bun run start
 ```
 
-In another terminal / browser, sign in as a known good test user (e.g. `testuser@maamitra.app` / `Claudia123#`). Verify:
+In another terminal / browser, sign in as a known good test user using rotated credentials from a private store. Verify:
 
 1. Splash holds briefly (logs show `auth:gate-pending`).
 2. Lands on `/(tabs)` without flashing onboarding.
@@ -1575,7 +1575,7 @@ These map to spec §9 tests #10–#20. Run each manually before declaring Plan A
 
 1. Open the app in a fresh browser tab.
 2. In DevTools console: `localStorage.setItem('useProfileStore', JSON.stringify({ state: { onboardingComplete: false, cachedProfileUid: 'someoneElsesUid' }, version: 0 }))`.
-3. Reload. Sign in as a real test user (e.g. `testuser@maamitra.app`).
+3. Reload. Sign in as a real test user (e.g. `[test account]`).
 4. **Expected:** splash holds, then lands on `/(tabs)` directly. Onboarding never renders.
 
 - [ ] **Step 20.2: Test #12 — sign-out flash, settings path**

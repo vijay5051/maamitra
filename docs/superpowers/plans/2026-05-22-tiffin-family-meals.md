@@ -2405,7 +2405,7 @@ Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
 
 Start the Expo dev server (`npm start`) and follow:
 
-1. Phone-login as `+91 9999999999` (OTP `123456`).
+1. Phone-log in using rotated, authorized test credentials from a private store.
 2. Use Family tab → confirm a kid exists with DOB making them >12 mo (e.g., born 2024-03-15 → today is 2026-05-22, age ~26 mo, preschool band). If no such kid, add one.
 3. Open Health → Foods. Verify **TiffinScreen renders** (not the graduated card).
 4. Verify Today's pick shows a non-null recipe matching the preschool band and the family's diet.
@@ -2504,7 +2504,7 @@ This invokes `scripts/safe-update.sh` which:
 
 - [ ] **Step 7: Verify on production**
 
-Open `https://maamitra.co.in`, phone-login as `+91 9999999999`, switch to a >12 mo kid, open Foods. Verify Tiffin screen renders live.
+Open https://maamitra.co.in, phone-log in with rotated, authorized test credentials from a private store, switch to a 12+ mo kid, and open Foods. Verify Tiffin screen renders live.
 
 - [ ] **Step 8: Final HANDOFF.md update**
 
